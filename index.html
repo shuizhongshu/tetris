@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>霓虹风暴 Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 开始界面 -->
+  <div id="startScreen" class="overlay">
+    <div class="overlay-content">
+      <h1 class="neon-title">霓虹风暴</h1>
+      <h2 class="sub-title">TETRIS</h2>
+      <button class="neon-btn" id="btnStart">开始游戏</button>
+      <button class="neon-btn secondary" id="btnDaily">每日挑战</button>
+      <div class="rank-badge" id="startRank">段位：青铜 III</div>
+    </div>
+  </div>
+
+  <!-- 暂停界面 -->
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="overlay-content">
+      <h2 class="pause-title">暂停</h2>
+      <button class="neon-btn" id="btnResume">继续游戏</button>
+    </div>
+  </div>
+
+  <!-- 游戏结束界面 -->
+  <div id="gameOverScreen" class="overlay hidden">
+    <div class="overlay-content">
+      <h2 class="gameover-title">GAME OVER</h2>
+      <div class="final-score">
+        <div>得分：<span id="finalScore">0</span></div>
+        <div>段位：<span id="finalRank">青铜 III</span></div>
+        <div>消行：<span id="finalLines">0</span></div>
+      </div>
+      <div id="achievementPopup" class="achievement-popup hidden"></div>
+      <button class="neon-btn" id="btnRestart">再来一局</button>
+      <button class="neon-btn secondary" id="btnLeaderboard">排行榜</button>
+    </div>
+  </div>
+
+  <!-- 排行榜界面 -->
+  <div id="leaderboardScreen" class="overlay hidden">
+    <div class="overlay-content">
+      <h2 class="lb-title">排行榜</h2>
+      <div class="lb-tabs">
+        <button class="lb-tab active" data-tab="allTime">历史最佳</button>
+        <button class="lb-tab" data-tab="daily">今日挑战</button>
+      </div>
+      <div id="lbList" class="lb-list"></div>
+      <button class="neon-btn secondary" id="btnCloseLB">返回</button>
+    </div>
+  </div>
+
+  <!-- 游戏主界面 -->
+  <div id="gameContainer" class="game-container hidden">
+    <header class="game-header">
+      <span class="header-title">霓虹风暴</span>
+      <div class="header-controls">
+        <button class="icon-btn" id="btnSound" title="音效">🔊</button>
+        <button class="icon-btn" id="btnPause" title="暂停">⏸</button>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <!-- 左侧面板 -->
+      <div class="side-panel left-panel">
+        <div class="panel-box">
+          <div class="panel-label">下一个</div>
+          <canvas id="nextCanvas" width="120" height="120"></canvas>
+        </div>
+        <div class="panel-box">
+          <div class="panel-label">暂存</div>
+          <canvas id="holdCanvas" width="120" height="120"></canvas>
+          <div class="panel-hint">按 C 暂存</div>
+        </div>
+      </div>
+
+      <!-- 游戏区域 -->
+      <div class="board-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        <!-- Combo 弹出 -->
+        <div id="comboPopup" class="combo-popup hidden"></div>
+        <!-- Tetris 特写 -->
+        <div id="tetrisFlash" class="tetris-flash hidden">TETRIS!</div>
+      </div>
+
+      <!-- 右侧面板 -->
+      <div class="side-panel right-panel">
+        <div class="stats-box">
+          <div class="stat-item">
+            <span class="stat-label">段位</span>
+            <span class="stat-value" id="rankDisplay">青铜 III</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">得分</span>
+            <span class="stat-value" id="scoreDisplay">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">等级</span>
+            <span class="stat-value" id="levelDisplay">1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">消行</span>
+            <span class="stat-value" id="linesDisplay">0</span>
+          </div>
+          <div class="stat-item combo-stat">
+            <span class="stat-label">Combo</span>
+            <span class="stat-value" id="comboDisplay">×1</span>
+          </div>
+        </div>
+        <div class="panel-box leaderboard-mini">
+          <div class="panel-label">排行榜</div>
+          <div id="miniLeaderboard"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手机端虚拟按钮 -->
+    <div class="mobile-controls">
+      <div class="ctrl-row">
+        <button class="ctrl-btn" data-action="left">◀</button>
+        <button class="ctrl-btn" data-action="rotate">↻</button>
+        <button class="ctrl-btn" data-action="down">▼</button>
+        <button class="ctrl-btn" data-action="right">▶</button>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl-btn wide" data-action="hardDrop">⬇ 硬降</button>
+        <button class="ctrl-btn" data-action="hold">C</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
